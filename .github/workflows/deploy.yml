@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -31,10 +31,21 @@ jobs:
           name: student-web-linux-x64
           path: student-web-linux-x64.tar.gz
           retention-days: 7
-  deploy:
+  vps_setup_test:
     needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: student-web-linux-x64
+      - name: Test server setup, SSH deployment, SQLite preservation, and rollback
+        run: bash scripts/test_vps_setup.sh
+  deploy:
+    needs: [build, vps_setup_test]
     if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/download-artifact@v4

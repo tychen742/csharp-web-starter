@@ -62,7 +62,7 @@ gh variable set VPS_HOST --body "$VPS_HOST"
 gh variable set DEPLOY_ENABLED --body true
 ```
 
-Open **Actions → Build and deploy student web app → Run workflow**, selecting `main`. Future pushes to `main` deploy automatically after the CRUD tests pass. Build and tests run before deployment is enabled, but the deployment job is skipped until `DEPLOY_ENABLED=true`.
+Open **Actions → Build and deploy student web app → Run workflow**, selecting `main`. Future pushes to `main` deploy automatically after CRUD tests and an isolated Ubuntu server-setup/deployment test pass. The latter also checks a second deployment, SQLite backup, restricted SSH, and failed-app rollback. Build and tests run before deployment is enabled, but the deployment job is skipped until `DEPLOY_ENABLED=true`.
 
 ## Verify persistence
 
